@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IO Coach — Carter & D&G | IB English Individual Oral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1612;
+  --ink2: #3d3830;
+  --ink3: #6b6358;
+  --ink4: #9c9289;
+  --paper: #f7f3ee;
+  --paper2: #ede8e1;
+  --paper3: #e2dbd2;
+  --gold: #c49a2a;
+  --gold2: #f0c84e;
+  --emerald: #1a6b4a;
+  --emerald2: #2d9b6f;
+  --emerald-light: #d4efe4;
+  --crimson: #8b1a1a;
+  --crimson-light: #f5e0e0;
+  --cobalt: #1a3a6b;
+  --cobalt-light: #dde6f5;
+  --amber-light: #fdf0d0;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --r: 8px;
+  --r-lg: 16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);min-height:100vh;line-height:1.6;}
+
+.site-header{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold);}
+.header-inner{max-width:1100px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;gap:1.5rem;height:60px;}
+.logo{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--gold2);flex-shrink:0;}
+.logo span{color:rgba(247,243,238,.6);font-weight:400;font-style:italic;}
+.header-nav{display:flex;gap:4px;flex:1;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.header-nav::-webkit-scrollbar{display:none;}
+.nav-btn{padding:6px 13px;border:none;background:transparent;color:var(--ink4);font-family:var(--sans);font-size:13px;cursor:pointer;border-radius:var(--r);white-space:nowrap;transition:all .18s;position:relative;}
+.nav-btn::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--gold2);transition:width .18s;border-radius:2px;}
+.nav-btn:hover{color:var(--paper2);}
+.nav-btn.active{color:var(--gold2);font-weight:500;}
+.nav-btn.active::after{width:calc(100% - 20px);}
+.header-badge{margin-left:auto;background:var(--gold);color:var(--ink);font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
+
+.hero{background:var(--ink);color:var(--paper);padding:4.5rem 2rem 3.5rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 50%,rgba(196,154,42,.12) 0%,transparent 70%),radial-gradient(ellipse 50% 60% at 80% 30%,rgba(139,26,26,.1) 0%,transparent 70%);}
+.hero-inner{position:relative;max-width:760px;margin:0 auto;}
+.hero-tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--gold2);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.25rem;border:1px solid rgba(196,154,42,.4);padding:4px 14px;border-radius:20px;}
+.hero h1{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,3.2rem);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-bottom:1rem;}
+.hero h1 em{color:var(--gold2);font-style:italic;}
+.hero-meta{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-top:1.75rem;}
+.hero-chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:5px 14px;font-size:13px;color:rgba(247,243,238,.7);}
+.hero-chip strong{color:var(--gold2);}
+
+.main{max-width:1100px;margin:0 auto;padding:2.5rem 2rem 4rem;}
+.section{display:none;}
+.section.active{display:block;}
+.section-header{margin-bottom:2rem;}
+.section-header h2{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:.4rem;}
+.section-header p{color:var(--ink3);font-size:15px;}
+.divider{height:2px;background:linear-gradient(to right,var(--gold),transparent);margin:1.75rem 0;border:none;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+@media(max-width:700px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+.card{background:#fff;border:1px solid var(--paper3);border-radius:var(--r-lg);padding:1.5rem;transition:box-shadow .2s;}
+.card:hover{box-shadow:0 4px 20px rgba(26,22,18,.06);}
+.card-sm{padding:1rem 1.25rem;}
+.card-ink{background:var(--ink);color:var(--paper);border-color:var(--ink2);}
+.card-gold{background:var(--amber-light);border-color:rgba(196,154,42,.3);}
+.card-green{background:var(--emerald-light);border-color:rgba(26,107,74,.25);}
+.card-red{background:var(--crimson-light);border-color:rgba(139,26,26,.2);}
+.card-blue{background:var(--cobalt-light);border-color:rgba(26,58,107,.2);}
+.card-title{font-family:var(--serif);font-size:1.05rem;font-weight:600;margin-bottom:.6rem;color:var(--ink);}
+.card-ink .card-title{color:var(--paper);}
+.card-body{font-size:14px;color:var(--ink3);line-height:1.7;}
+.card-ink .card-body{color:rgba(247,243,238,.75);}
+
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;letter-spacing:.02em;}
+.tag-gold{background:var(--amber-light);color:#7a5e10;border:1px solid rgba(196,154,42,.3);}
+.tag-green{background:var(--emerald-light);color:var(--emerald);border:1px solid rgba(26,107,74,.25);}
+.tag-blue{background:var(--cobalt-light);color:var(--cobalt);border:1px solid rgba(26,58,107,.2);}
+.tag-red{background:var(--crimson-light);color:var(--crimson);border:1px solid rgba(139,26,26,.2);}
+
+/* Extract display */
+.extract-box{background:#fff;border:1px solid var(--paper3);border-radius:var(--r-lg);overflow:hidden;margin-bottom:1.25rem;}
+.extract-header{background:var(--ink);color:var(--paper);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;}
+.extract-title{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--gold2);}
+.extract-sub{font-size:12px;color:rgba(247,243,238,.5);font-family:var(--mono);}
+.extract-body{padding:1.5rem;}
+.extract-line{display:flex;gap:14px;margin-bottom:4px;font-size:14px;line-height:1.8;}
+.line-num{font-family:var(--mono);font-size:11px;color:var(--ink4);min-width:22px;margin-top:3px;flex-shrink:0;}
+.line-text{color:var(--ink2);font-family:var(--serif);font-style:italic;}
+.annotated{cursor:pointer;border-bottom:2px dotted var(--gold);position:relative;transition:background .15s;}
+.annotated:hover{background:var(--amber-light);}
+.ann-popup{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:12px;padding:8px 12px;border-radius:var(--r);width:260px;z-index:50;font-style:normal;font-family:var(--sans);line-height:1.55;box-shadow:0 4px 16px rgba(0,0,0,.25);}
+.ann-popup::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);}
+.annotated:hover .ann-popup{display:block;}
+.ann-technique{color:var(--gold2);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+
+/* Analysis */
+.teel-card{background:#fff;border:1px solid var(--paper3);border-radius:var(--r-lg);overflow:hidden;margin-bottom:1.25rem;}
+.teel-header{padding:14px 18px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:12px;}
+.teel-letter{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:1.1rem;flex-shrink:0;}
+.teel-l-t{background:var(--gold);color:var(--ink);}
+.teel-l-e1{background:var(--emerald2);color:#fff;}
+.teel-l-e2{background:var(--cobalt);color:#fff;}
+.teel-l-l{background:var(--crimson);color:#fff;}
+.teel-htext{font-size:13px;color:rgba(247,243,238,.85);}
+.teel-body{padding:1.25rem 1.5rem;font-size:14px;color:var(--ink3);line-height:1.75;}
+.teel-quote{font-family:var(--serif);font-style:italic;color:var(--ink2);border-left:3px solid var(--gold);padding:8px 14px;margin:8px 0;background:var(--paper);border-radius:0 var(--r) var(--r) 0;}
+
+/* Timeline */
+.timeline{position:relative;padding-left:36px;}
+.timeline::before{content:'';position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:var(--paper3);}
+.tl-item{position:relative;margin-bottom:1.75rem;}
+.tl-dot{position:absolute;left:-30px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--paper3);}
+.tl-dot.gold{background:var(--gold);border-color:var(--gold);}
+.tl-time{font-family:var(--mono);font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px;}
+.tl-label{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:4px;}
+.tl-desc{font-size:13px;color:var(--ink3);line-height:1.65;}
+
+/* Accordion */
+.acc{border:1px solid var(--paper3);border-radius:var(--r);margin-bottom:8px;overflow:hidden;}
+.acc-btn{width:100%;text-align:left;padding:14px 18px;background:#fff;border:none;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .15s;}
+.acc-btn:hover{background:var(--paper2);}
+.acc-ico{font-size:18px;color:var(--ink3);transition:transform .2s;line-height:1;}
+.acc-ico.open{transform:rotate(45deg);}
+.acc-body{display:none;padding:14px 18px;background:var(--paper);border-top:1px solid var(--paper2);font-size:14px;color:var(--ink3);line-height:1.75;}
+.acc-body.open{display:block;}
+.acc-body ul{padding-left:1.2rem;}
+.acc-body li{margin-bottom:.5rem;}
+
+/* Quiz */
+.quiz-container{max-width:720px;}
+.quiz-progress{display:flex;gap:6px;margin-bottom:2rem;flex-wrap:wrap;}
+.q-pip{width:28px;height:6px;border-radius:3px;background:var(--paper3);transition:background .3s;}
+.q-pip.done{background:var(--gold);}
+.q-pip.active{background:var(--ink);}
+.quiz-card{background:#fff;border:1px solid var(--paper3);border-radius:var(--r-lg);padding:2rem;animation:slideIn .3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.quiz-type{font-family:var(--mono);font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;}
+.quiz-q{font-size:1rem;font-weight:500;color:var(--ink);margin-bottom:.4rem;line-height:1.6;}
+.quiz-context{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink2);background:var(--paper);border-left:3px solid var(--paper3);padding:10px 14px;border-radius:0 var(--r) var(--r) 0;margin:1rem 0;line-height:1.7;}
+.quiz-options{display:flex;flex-direction:column;gap:10px;margin-top:1.25rem;}
+.quiz-option{padding:12px 16px;border:1.5px solid var(--paper3);border-radius:var(--r);background:#fff;font-size:14px;color:var(--ink);cursor:pointer;text-align:left;font-family:var(--sans);transition:all .15s;}
+.quiz-option:hover:not(:disabled){border-color:var(--ink);background:var(--paper);}
+.quiz-option.correct{border-color:var(--emerald2);background:var(--emerald-light);color:var(--emerald);}
+.quiz-option.wrong{border-color:var(--crimson);background:var(--crimson-light);color:var(--crimson);}
+.quiz-option:disabled{cursor:default;}
+.quiz-textarea{width:100%;min-height:130px;border:1.5px solid var(--paper3);border-radius:var(--r);padding:12px 14px;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--paper);resize:vertical;line-height:1.65;transition:border-color .15s;}
+.quiz-textarea:focus{outline:none;border-color:var(--ink);background:#fff;}
+.quiz-feedback{display:none;margin-top:1.25rem;padding:1rem 1.25rem;border-radius:var(--r);font-size:14px;line-height:1.7;}
+.quiz-feedback.show{display:block;}
+.feedback-good{background:var(--emerald-light);border:1px solid rgba(26,107,74,.25);color:var(--emerald);}
+.feedback-bad{background:var(--crimson-light);border:1px solid rgba(139,26,26,.2);color:var(--crimson);}
+.feedback-info{background:var(--cobalt-light);border:1px solid rgba(26,58,107,.2);color:var(--cobalt);}
+.quiz-actions{display:flex;gap:10px;margin-top:1.25rem;flex-wrap:wrap;}
+
+.btn{padding:10px 22px;border-radius:var(--r);font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s;border:none;}
+.btn-primary{background:var(--ink);color:var(--gold2);}
+.btn-primary:hover{background:var(--ink2);}
+.btn-secondary{background:#fff;color:var(--ink);border:1.5px solid var(--paper3);}
+.btn-secondary:hover{border-color:var(--ink);}
+.btn:disabled{opacity:.4;cursor:default;}
+
+/* Score */
+.score-screen{display:none;max-width:600px;margin:0 auto;text-align:center;}
+.score-screen.show{display:block;}
+.score-ring{width:160px;height:160px;margin:0 auto 1.5rem;position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:var(--paper3);stroke-width:12;}
+.ring-fill{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dasharray 1.2s cubic-bezier(.4,0,.2,1);}
+.score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-big{font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--ink);line-height:1;}
+.score-sub{font-size:13px;color:var(--ink3);}
+.score-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1.5rem 0;text-align:left;}
+.breakdown-item{background:#fff;border:1px solid var(--paper3);border-radius:var(--r);padding:12px 14px;}
+.breakdown-label{font-size:12px;color:var(--ink3);margin-bottom:4px;}
+.breakdown-val{font-family:var(--mono);font-size:1.1rem;color:var(--ink);font-weight:500;}
+
+/* Contention builder */
+.cb-step{background:#fff;border:1px solid var(--paper3);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1rem;}
+.cb-step-num{font-family:var(--mono);font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;}
+.cb-step-label{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:.75rem;}
+.cb-input{width:100%;padding:10px 14px;border:1.5px solid var(--paper3);border-radius:var(--r);font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--paper);transition:border-color .15s;}
+.cb-input:focus{outline:none;border-color:var(--ink);background:#fff;}
+.cb-hint{font-size:12px;color:var(--ink4);margin-top:6px;font-style:italic;}
+.contention-output{background:var(--ink);color:var(--paper);border-radius:var(--r-lg);padding:1.75rem;font-family:var(--serif);font-size:1.05rem;font-style:italic;line-height:1.75;min-height:80px;position:relative;margin-top:1.5rem;}
+.contention-output::before{content:'"';font-size:5rem;color:rgba(240,200,78,.15);position:absolute;top:-10px;left:16px;font-family:var(--serif);line-height:1;}
+.placeholder{color:rgba(247,243,238,.3);}
+.contention-highlight{color:var(--gold2);font-style:normal;font-weight:600;}
+
+/* Sim */
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:700px){.sim-grid{grid-template-columns:1fr;}}
+.sim-crit{background:#fff;border:1px solid var(--paper3);border-radius:var(--r-lg);padding:1.25rem;}
+.sim-crit-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.sim-crit-name{font-size:13px;font-weight:500;color:var(--ink);}
+.sim-crit-score{font-family:var(--mono);font-size:1.3rem;font-weight:500;color:var(--ink);}
+.sim-slider{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:linear-gradient(to right,var(--gold) 0%,var(--gold) var(--pct,70%),var(--paper3) var(--pct,70%));outline:none;cursor:pointer;margin-bottom:8px;}
+.sim-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);border:2px solid var(--gold);cursor:pointer;}
+.sim-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:2px solid var(--gold);cursor:pointer;}
+.sim-crit-bands{display:flex;justify-content:space-between;font-size:10px;color:var(--ink4);font-family:var(--mono);}
+.sim-total-card{background:var(--ink);color:var(--paper);border-radius:var(--r-lg);padding:2rem;text-align:center;margin-top:1.5rem;}
+.sim-total-num{font-family:var(--serif);font-size:4rem;font-weight:700;color:var(--gold2);line-height:1;}
+
+/* Crit table */
+.crit-table{width:100%;border-collapse:collapse;font-size:14px;}
+.crit-table th{text-align:left;padding:10px 14px;background:var(--ink);color:var(--gold2);font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.05em;}
+.crit-table th:first-child{border-radius:var(--r) 0 0 0;}
+.crit-table th:last-child{border-radius:0 var(--r) 0 0;}
+.crit-table td{padding:10px 14px;border-bottom:1px solid var(--paper2);color:var(--ink3);vertical-align:top;}
+.crit-table tr:last-child td{border-bottom:none;}
+.crit-table tr:hover td{background:var(--paper2);}
+.crit-letter{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--ink);color:var(--gold2);font-family:var(--serif);font-size:14px;font-weight:700;border-radius:50%;}
+
+h3{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--ink);margin:1.5rem 0 .8rem;}
+p{font-size:14px;color:var(--ink3);line-height:1.7;margin-bottom:.7rem;}
+ul{padding-left:1.2rem;font-size:14px;color:var(--ink3);line-height:1.8;margin-bottom:.7rem;}
+
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--paper2);}
+::-webkit-scrollbar-thumb{background:var(--paper3);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">IO<span>Coach</span></div>
+    <nav class="header-nav">
+      <button class="nav-btn active" onclick="showSection('extracts')">Extracts</button>
+      <button class="nav-btn" onclick="showSection('analysis')">Model Analysis</button>
+      <button class="nav-btn" onclick="showSection('structure')">IO Structure</button>
+      <button class="nav-btn" onclick="showSection('criteria')">Mark Scheme</button>
+      <button class="nav-btn" onclick="showSection('builder')">Build My IO</button>
+      <button class="nav-btn" onclick="showSection('quiz')">Practice Quiz</button>
+      <button class="nav-btn" onclick="showSection('simulator')">Score Sim</button>
+    </nav>
+    <div class="header-badge">IB English A</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Individual Oral — Your Texts</div>
+    <h1>Carter &amp; D&amp;G: <em>Objectification &amp; the Male Gaze</em></h1>
+    <div class="hero-meta">
+      <span class="hero-chip"><strong>Text 1:</strong> "The Tiger's Bride" — Angela Carter</span>
+      <span class="hero-chip"><strong>Text 2:</strong> Dolce &amp; Gabbana Ad Campaigns</span>
+      <span class="hero-chip"><strong>Global Issue:</strong> Objectification &amp; commodification of women in patriarchal societies</span>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+<!-- ══════ EXTRACTS ══════ -->
+<div id="extracts" class="section active">
+  <div class="section-header">
+    <h2>Your Extracts — Annotated</h2>
+    <p>Hover over underlined words and phrases to see technique annotations. Use these to build your analytical points.</p>
+  </div>
+
+  <div class="extract-box">
+    <div class="extract-header">
+      <div>
+        <div class="extract-title">"The Tiger's Bride" — Angela Carter</div>
+        <div class="extract-sub">LITERARY TEXT · Lines 1–17</div>
+      </div>
+      <span class="tag tag-gold">Body of work in translation</span>
+    </div>
+    <div class="extract-body">
+
+      <div class="extract-line">
+        <span class="line-num">1</span>
+        <span class="line-text">'<span class="annotated">'My master's sole desire is to see the pretty young lady <span class="ann-popup"><span class="ann-technique">Commodifying language</span>The Beast's desire is expressed through a commercial transaction — "sole desire" reduces the narrator's body to a single tradeable commodity, framing female identity as a possession to be "seen".</span></span>
+        <span class="annotated">unclothed<span class="ann-popup"><span class="ann-technique">Male gaze / objectification</span>"Unclothed" rather than "naked" — the passive adjective removes the narrator's agency; she is acted upon. The Beast's gaze is transactional, not intimate.</span></span></span>
+      </div>
+
+      <div class="extract-line">
+        <span class="line-num">2–3</span>
+        <span class="line-text">nude without her dress and that only for the one time after which she will be <span class="annotated">returned to her father undamaged<span class="ann-popup"><span class="ann-technique">Objectifying syntax / patriarchal property logic</span>"Returned … undamaged" — legal, transactional vocabulary normally used for goods. The narrator is framed as male property passed between men (father → Beast → father). Her value is her intactness.</span></span></span>
+      </div>
+
+      <div class="extract-line">
+        <span class="line-num">3–5</span>
+        <span class="line-text">with <span class="annotated">bankers' orders for the sum … and also a number of fine presents such as furs, jewels and horses<span class="ann-popup"><span class="ann-technique">Mercantile imagery / commodification</span>The accumulation of luxury goods equates the narrator's body with financial and material worth. She is one item in a list of valuables — the syntax performs her commodification by placing her alongside "furs, jewels and horses".</span></span>—'</span>
+      </div>
+
+      <div class="extract-line">
+        <span class="line-num">6–8</span>
+        <span class="line-text">I remained standing. During this interview, my eyes were level with those inside the mask and now <span class="annotated">evaded mine as if, to his credit, he was ashamed<span class="ann-popup"><span class="ann-technique">Irony / subversion of the male gaze</span>The valet — mouthpiece of patriarchal transaction — cannot meet the narrator's gaze. Carter introduces irony: the system of objectification is undercut by the shame of its own agent. The gaze is returned, destabilising power.</span></span></span>
+      </div>
+
+      <div class="extract-line">
+        <span class="line-num">9–10</span>
+        <span class="line-text"><span class="annotated">Agitato, molto agitato<span class="ann-popup"><span class="ann-technique">Musical diction / genre subversion</span>Italian musical notation — Carter imports the language of art and performance. This aestheticises the scene, while "agitato" (agitated) signals the valet's discomfort. The register clash (transaction + opera) ironises patriarchal power.</span></span>, the valet wrung his white-gloved hands</span>
+      </div>
+
+      <div class="extract-line">
+        <span class="line-num">11</span>
+        <span class="line-text">'<span class="annotated">Desnuda—'<span class="ann-popup"><span class="ann-technique">Multilingualism / embodied violence of language</span>"Desnuda" (Spanish/Italian: naked) — the word is left bare, isolated, without context. The em-dash enacts interruption. Carter foregrounds the violence of reducing a woman to a single word: her nakedness as a command.</span></span></span>
+      </div>
+
+      <div class="extract-line">
+        <span class="line-num">12–14</span>
+        <span class="line-text">I could scarcely believe my ears. I let out a <span class="annotated">raucous guffaw<span class="ann-popup"><span class="ann-technique">Carnivalesque / female resistance</span>Laughter as subversion — "raucous guffaw" is unfeminine, unrefined, transgressive. The narrator's laugh refuses the passive role assigned to her. Carter uses sound to signal female agency asserting itself against objectification.</span></span>; No young lady laugh like that! my old nurse used to remonstrate. But I did. <span class="annotated">And do.<span class="ann-popup"><span class="ann-technique">Present tense intrusion / assertion of selfhood</span>The shift to present tense — "And do" — ruptures the narrative's past tense. The narrator asserts her laughter as an ongoing, present-tense identity, not merely a past act. Selfhood persists against the system that would reduce her.</span></span></span>
+      </div>
+
+      <div class="extract-line">
+        <span class="line-num">15–17</span>
+        <span class="line-text">The valet <span class="annotated">danced backwards with perturbation<span class="ann-popup"><span class="ann-technique">Reversal of power dynamics</span>The valet — agent of the patriarchal transaction — is now the one retreating. The narrator's laugh has inverted the scene. Carter stages female resistance through the disruption of physical space: he retreats, she stands.</span></span>, palpitating his fingers… I felt that I owed it to him to make my reply in as <span class="annotated">exquisite a Tuscan as I could master.<span class="ann-popup"><span class="ann-technique">Language as power / ironic formality</span>"Exquisite Tuscan" — the narrator chooses to respond in refined, performative Italian. She co-opts the language of culture and refinement to assert her own sophistication — reclaiming the register the Beast tried to deploy against her.</span></span></span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="extract-box">
+    <div class="extract-header">
+      <div>
+        <div class="extract-title">Dolce &amp; Gabbana — Ad Campaigns</div>
+        <div class="extract-sub">NON-LITERARY TEXT · Visual &amp; linguistic analysis</div>
+      </div>
+      <span class="tag tag-red">Non-literary text</span>
+    </div>
+    <div class="extract-body">
+      <div class="card card-gold" style="margin-bottom:1.25rem">
+        <div class="card-body" style="font-size:13px"><strong>Note on analysis:</strong> Since this is a visual/non-literary text, your analysis focuses on visual composition, gaze theory, linguistic choices in captions/slogans, and the ideological codes embedded in advertising conventions. Every visual choice is as deliberate as a literary technique.</div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Key techniques to analyse</div>
+          <div class="card-body" style="font-size:13px;line-height:1.9">
+            <strong style="color:var(--gold)">Male gaze (Mulvey):</strong> Women positioned for a presumed male viewer — reclining, passive, fragmented<br><br>
+            <strong style="color:var(--emerald2)">Visual commodification:</strong> Women displayed alongside or like luxury products — jewellery, cars, décor<br><br>
+            <strong style="color:var(--cobalt)">Body fragmentation:</strong> Close-ups of body parts reduce women to objects of desire rather than full persons<br><br>
+            <strong style="color:var(--crimson)">Power asymmetry:</strong> Men standing/dominant, women passive/recumbent — spatial hierarchy encodes patriarchal power<br><br>
+            <strong style="color:var(--ink3)">Brand language:</strong> "The One," "Desire," "Sicily" — language of possession and fetishisation
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Connecting D&amp;G to the global issue</div>
+          <div class="card-body" style="font-size:13px;line-height:1.9">
+            D&amp;G ads <em>literalise</em> what Carter's fiction <em>fictionalises</em> — the commodification of the female body is not allegorical in advertising but explicit and commercial.<br><br>
+            Where Carter's narrator <em>resists</em> the male gaze through laughter and language, the D&amp;G model is denied interiority — she has no voice, no reaction, no irony.<br><br>
+            The comparison is powerful precisely because one text <em>critiques</em> the patriarchal system and one <em>perpetuates</em> it — yet both reveal the same underlying logic: the female body as display, exchange, and commodity.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MODEL ANALYSIS ══════ -->
+<div id="analysis" class="section">
+  <div class="section-header">
+    <h2>Model Analysis</h2>
+    <p>Full TEEL-structured analytical points for both texts — ready to adapt for your IO.</p>
+  </div>
+
+  <h3>Text 1: "The Tiger's Bride" — 3 model analytical points</h3>
+
+  <div class="teel-card">
+    <div class="teel-header">
+      <div class="teel-letter teel-l-t">T</div>
+      <div class="teel-htext"><strong style="color:var(--gold2)">Technique:</strong> Mercantile/transactional language and accumulation (syndeton)</div>
+    </div>
+    <div class="teel-body">
+      <div><strong style="color:var(--ink)">Evidence:</strong></div>
+      <div class="teel-quote">"returned to her father undamaged with bankers' orders for the sum… and also a number of fine presents such as furs, jewels and horses"</div>
+      <div style="margin-top:.75rem"><strong style="color:var(--ink)">Effect:</strong> Carter's deployment of transactional vocabulary — "bankers' orders," "undamaged," "returned" — frames the narrator as a financial asset, a piece of property to be exchanged between men with its value intact. The syndetic accumulation ("furs, jewels and horses") is particularly damning: she is placed syntactically <em>within</em> a list of luxury commodities. The very grammar of the sentence performs her commodification — she is one item among possessions, not a person among people.</div>
+      <div style="margin-top:.75rem"><strong style="color:var(--ink)">Link to global issue:</strong> This enacts Carter's central critique of patriarchal society: the objectification of women is not metaphorical but structural and economic. The woman's body is a currency exchanged in a male economy — a system the text both exposes and, through the narrator's eventual resistance, begins to dismantle.</div>
+    </div>
+  </div>
+
+  <div class="teel-card">
+    <div class="teel-header">
+      <div class="teel-letter teel-l-e1">T</div>
+      <div class="teel-htext"><strong style="color:var(--gold2)">Technique:</strong> Carnivalesque laughter / register violation as subversion</div>
+    </div>
+    <div class="teel-body">
+      <div><strong style="color:var(--ink)">Evidence:</strong></div>
+      <div class="teel-quote">"I let out a raucous guffaw; No young lady laugh like that! … But I did. And do."</div>
+      <div style="margin-top:.75rem"><strong style="color:var(--ink)">Effect:</strong> The narrator's laughter violates the behavioural codes that patriarchal society uses to police women — "raucous" and "guffaw" are lexically transgressive, rejecting the femininity the nurse's voice polices. Carter's shift to present tense — "And do" — is formally disruptive: it ruptures the past-tense narrative to assert the narrator's ongoing, present identity. The laugh is not merely comic; it is the textual site of female self-assertion against the transactional logic of the preceding lines.</div>
+      <div style="margin-top:.75rem"><strong style="color:var(--ink)">Link to global issue:</strong> Carter proposes that resistance to objectification operates at the level of <em>the body</em> and <em>behaviour</em>, not just language. The narrator refuses to perform femininity as required — and in that refusal, reclaims her identity as a subject rather than an object of exchange.</div>
+    </div>
+  </div>
+
+  <div class="teel-card">
+    <div class="teel-header">
+      <div class="teel-letter teel-l-e2">T</div>
+      <div class="teel-htext"><strong style="color:var(--gold2)">Technique:</strong> Multilingualism and the isolated word as violence</div>
+    </div>
+    <div class="teel-body">
+      <div><strong style="color:var(--ink)">Evidence:</strong></div>
+      <div class="teel-quote">"'Desnuda—'"</div>
+      <div style="margin-top:.75rem"><strong style="color:var(--ink)">Effect:</strong> The single word — Spanish/Italian for "naked" — is typographically isolated, stripped of context, and severed by an em-dash. Carter enacts through form the violence she critiques: the female body is reduced to a single word, a command, a gaze crystallised into language. The foreign tongue defamiliarises the request, making its presumption visible — this is not intimate but colonial, extracting the body across linguistic and cultural borders.</div>
+      <div style="margin-top:.75rem"><strong style="color:var(--ink)">Link to global issue:</strong> Language, Carter suggests, is one of patriarchy's primary instruments of objectification. To name a woman's nakedness as a demand is to reduce her subjectivity to a surface. The global issue — commodification and objectification — is here not economic but linguistic: the woman is made into a word.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h3>Text 2: D&amp;G — 2 model analytical points</h3>
+
+  <div class="teel-card">
+    <div class="teel-header">
+      <div class="teel-letter teel-l-l">T</div>
+      <div class="teel-htext"><strong style="color:var(--gold2)">Technique:</strong> Male gaze (Mulvey) — visual composition and passivity</div>
+    </div>
+    <div class="teel-body">
+      <div><strong style="color:var(--ink)">Technique description:</strong> Laura Mulvey's theory of the male gaze — the camera (and, by extension, the viewer) is positioned as male; women are passive objects of visual pleasure.</div>
+      <div style="margin-top:.75rem"><strong style="color:var(--ink)">Effect:</strong> D&amp;G's campaigns consistently position female models as reclining, passive, and spatially subordinate to standing, active male figures. The female body is fragmented through close-ups — lips, legs, décolletage — denying the model full human presence. Unlike Carter's narrator, the D&amp;G woman has no interiority, no voice, no irony: she exists purely as surface, as display. The camera angle (often low, looking up at dominant male figures; high, looking down at recumbent female ones) encodes the hierarchy spatially.</div>
+      <div style="margin-top:.75rem"><strong style="color:var(--ink)">Link to global issue:</strong> The D&amp;G ad reveals that the patriarchal logic Carter fictionalises in 1979 remains operative in contemporary advertising: the female body is still the primary site of commodification, still displayed for a presumed male gaze, still fragmented and depersonalised for commercial exchange.</div>
+    </div>
+  </div>
+
+  <div class="teel-card">
+    <div class="teel-header">
+      <div class="teel-letter teel-l-t">T</div>
+      <div class="teel-htext"><strong style="color:var(--gold2)">Technique:</strong> Language of possession and desire in brand discourse</div>
+    </div>
+    <div class="teel-body">
+      <div><strong style="color:var(--ink)">Effect:</strong> D&amp;G campaign taglines ("The One," "Desire," "Pour Femme") deploy possessive and fetishising language that linguistically mirrors Carter's Beast — the woman is "the one" to be desired, the product to be had. The perfume bottle, often positioned between or near the female body, conflates woman with product: she is simultaneously the advertisement and the advertised. The brand's name — a possessive compound of two male surnames — grammatically owns everything beneath it, including the women whose bodies promote it.</div>
+      <div style="margin-top:.75rem"><strong style="color:var(--ink)">Link + comparison to Carter:</strong> Where Carter uses language to expose and subvert commodifying discourse — "Desnuda" is isolated precisely to make its violence visible — D&amp;G deploys the same linguistic logic of possession and desire unreflexively, as a selling point. The comparison reveals that the global issue is not historical but ongoing: patriarchal commodification has simply changed its medium, from fairy tale to fashion advertising.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h3>Model comparative synthesis conclusion</h3>
+  <div class="card card-ink">
+    <div class="card-body" style="font-family:var(--serif);font-style:italic;font-size:1rem;line-height:1.85">
+      "Together, Carter and the D&amp;G campaigns reveal that the objectification and commodification of women in patriarchal societies is not an aberration but a structural feature — embedded in economic systems, visual conventions, and language itself. Carter's text is unique in staging both the mechanism and its subversion: the narrator's laughter, her 'exquisite Tuscan,' her refusal to be the silent commodity the Beast's transaction requires, constitute a formal counter-argument to every passive, fragmented female figure in the D&amp;G frame. Read against each other, these two texts propose that objectification persists not despite cultural sophistication but through it — the fairy tale and the luxury brand are both, ultimately, in the business of selling the female body."
+    </div>
+  </div>
+</div>
+
+<!-- ══════ STRUCTURE ══════ -->
+<div id="structure" class="section">
+  <div class="section-header">
+    <h2>Your IO Structure</h2>
+    <p>A minute-by-minute plan tailored to Carter and D&amp;G.</p>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-time">0:00 – 0:45</div>
+          <div class="tl-label">Opening — state your contention</div>
+          <div class="tl-desc">Name Carter and D&amp;G, state the global issue (objectification/commodification in patriarchal societies), and deliver your specific argument. Example: "Both Carter and D&amp;G reveal that the commodification of the female body is structural and linguistic — but where Carter stages its subversion, D&amp;G perpetuates its logic."</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-time">0:45 – 5:30</div>
+          <div class="tl-label">Text 1 — "The Tiger's Bride"</div>
+          <div class="tl-desc">
+            <strong>Point 1:</strong> Mercantile language / syndeton — the narrator as commodity<br>
+            <strong>Point 2:</strong> "Desnuda" — language as objectification<br>
+            <strong>Point 3:</strong> Raucous laughter / "And do" — resistance and selfhood<br>
+            <em>End with a bridge: "This resistance is notably absent in my second text…"</em>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-time">5:30 – 9:30</div>
+          <div class="tl-label">Text 2 — D&amp;G campaigns</div>
+          <div class="tl-desc">
+            <strong>Point 1:</strong> Male gaze / passive composition — the woman as visual surface<br>
+            <strong>Point 2:</strong> Possessive brand language — "The One," "Desire"<br>
+            <strong>Point 3:</strong> Absence of interiority — no voice, no irony, no resistance<br>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-time">9:30 – 10:00</div>
+          <div class="tl-label">Synthesis conclusion</div>
+          <div class="tl-desc">Bring both texts together: what does reading them in dialogue reveal? Both expose the same patriarchal logic — but Carter's text disrupts it while D&amp;G reproduces it. Together they show the issue is ongoing, not historical.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">10:00 – 15:00</div>
+          <div class="tl-label">Teacher discussion</div>
+          <div class="tl-desc">See the accordion below for likely questions and how to handle them.</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="card card-gold">
+        <div class="card-title">Your contention (model)</div>
+        <div class="card-body" style="font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.8">"Both Angela Carter in 'The Tiger's Bride' and the Dolce &amp; Gabbana advertising campaigns use the logic of transaction and display to reveal that the objectification and commodification of women in patriarchal societies is structural rather than incidental — however, where Carter deploys irony and carnivalesque resistance to critique this system, D&amp;G reproduces it as spectacle."</div>
+      </div>
+      <div class="acc">
+        <button class="acc-btn" onclick="toggleAcc(this)">Likely teacher questions — with model responses <span class="acc-ico">+</span></button>
+        <div class="acc-body">
+          <ul>
+            <li><strong>"Is Carter's narrator a feminist figure, or does she also participate in the objectifying system?"</strong><br>Acknowledge the complexity: "That's a productive tension in the text — Carter herself noted that her heroines are both complicit and resistant. The narrator's laughter subverts the system but her eventual transformation raises questions about whether liberation is possible within patriarchal structures, or only through their dissolution."</li>
+            <li style="margin-top:.75rem"><strong>"D&amp;G campaigns have changed — are you applying your analysis anachronistically?"</strong><br>"My focus is on a specific set of campaigns from a particular period. More broadly, Carter's text demonstrates that the logic of commodification recurs across historical moments — the fairy tale, the 1970s ad, the contemporary campaign all draw from the same patriarchal grammar, even as their surface aesthetics change."</li>
+            <li style="margin-top:.75rem"><strong>"Could the Beast's shame (lines 7–8) undercut your argument about patriarchal power?"</strong><br>"This is exactly where Carter's nuance is most visible — the system's agents are sometimes uncomfortable with it, but their discomfort does not prevent its operation. The valet still makes the request. Shame without refusal is complicity. Carter shows us that patriarchal objectification is self-sustaining even when its agents are conflicted."</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ CRITERIA ══════ -->
+<div id="criteria" class="section">
+  <div class="section-header">
+    <h2>Mark Scheme</h2>
+    <p>40 marks across four criteria — applied to your specific texts.</p>
+  </div>
+  <div style="overflow-x:auto;margin-bottom:2rem;border-radius:var(--r)">
+    <table class="crit-table">
+      <thead><tr><th>Crit.</th><th>What examiners assess</th><th style="width:55px">Marks</th><th>Applied to Carter &amp; D&amp;G</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="crit-letter">A</span></td>
+          <td><strong style="color:var(--ink)">Knowledge, understanding &amp; interpretation</strong></td>
+          <td style="font-family:var(--mono);font-size:1.1rem;font-weight:500;color:var(--ink)">10</td>
+          <td>Show you understand Carter's feminist fairy tale tradition, Angela Carter's context (1979, second-wave feminism), AND how advertising functions as ideology. Interpret the global issue with nuance — not just "women are objectified" but HOW and WHY this is structurally reproduced.</td>
+        </tr>
+        <tr>
+          <td><span class="crit-letter">B</span></td>
+          <td><strong style="color:var(--ink)">Analysis &amp; evaluation</strong></td>
+          <td style="font-family:var(--mono);font-size:1.1rem;font-weight:500;color:var(--ink)">10</td>
+          <td>Apply TEEL to every point. Name techniques precisely: "syndetic accumulation," "carnivalesque register violation," "male gaze," "visual fragmentation." Compare authorial choices — Carter uses language to expose; D&amp;G uses it to perpetuate. Evaluate which is more effective/subversive and why.</td>
+        </tr>
+        <tr>
+          <td><span class="crit-letter">C</span></td>
+          <td><strong style="color:var(--ink)">Focus &amp; organisation</strong></td>
+          <td style="font-family:var(--mono);font-size:1.1rem;font-weight:500;color:var(--ink)">10</td>
+          <td>Your contention must be stated in the first 30 seconds. The bridge between texts should link them analytically, not just announce "now my second text." Your conclusion must generate a new insight: the comparison reveals that objectification <em>persists</em> not despite culture but through it.</td>
+        </tr>
+        <tr>
+          <td><span class="crit-letter">D</span></td>
+          <td><strong style="color:var(--ink)">Language</strong></td>
+          <td style="font-family:var(--mono);font-size:1.1rem;font-weight:500;color:var(--ink)">10</td>
+          <td>Use: "commodification," "patriarchal logic," "male gaze" (Mulvey), "carnivalesque" (Bakhtin), "syndetic accumulation," "register violation," "defamiliarisation," "possessive brand discourse." Avoid: "shows," "proves," "basically," "kind of." Replace with: "enacts," "foregrounds," "stages," "performs," "reveals."</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid-2">
+    <div class="card card-green">
+      <div class="card-title">Vocabulary that scores Grade 7</div>
+      <div class="card-body" style="font-size:13px;line-height:2">
+        <span class="tag tag-green" style="margin:2px">commodification</span>
+        <span class="tag tag-green" style="margin:2px">male gaze (Mulvey)</span>
+        <span class="tag tag-green" style="margin:2px">carnivalesque (Bakhtin)</span>
+        <span class="tag tag-green" style="margin:2px">syndetic accumulation</span>
+        <span class="tag tag-green" style="margin:2px">register violation</span>
+        <span class="tag tag-green" style="margin:2px">patriarchal logic</span>
+        <span class="tag tag-green" style="margin:2px">defamiliarisation</span>
+        <span class="tag tag-green" style="margin:2px">visual fragmentation</span>
+        <span class="tag tag-green" style="margin:2px">possessive discourse</span>
+        <span class="tag tag-green" style="margin:2px">second-wave feminism</span>
+        <span class="tag tag-green" style="margin:2px">enacts / stages / performs</span>
+      </div>
+    </div>
+    <div class="card card-red">
+      <div class="card-title">Words that lower your grade</div>
+      <div class="card-body" style="font-size:13px;line-height:2">
+        <span class="tag tag-red" style="margin:2px">shows → say "enacts"</span>
+        <span class="tag tag-red" style="margin:2px">proves → say "suggests"</span>
+        <span class="tag tag-red" style="margin:2px">basically</span>
+        <span class="tag tag-red" style="margin:2px">kind of</span>
+        <span class="tag tag-red" style="margin:2px">talks about</span>
+        <span class="tag tag-red" style="margin:2px">is about</span>
+        <span class="tag tag-red" style="margin:2px">very interesting</span>
+        <span class="tag tag-red" style="margin:2px">the author says</span>
+        <span class="tag tag-red" style="margin:2px">theme of power</span>
+        <span class="tag tag-red" style="margin:2px">repeats → say "deploys anaphora"</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ BUILDER ══════ -->
+<div id="builder" class="section">
+  <div class="section-header">
+    <h2>Build Your IO</h2>
+    <p>Use this to draft and refine your contention and analytical points before the exam.</p>
+  </div>
+  <div style="max-width:720px">
+    <div class="cb-step">
+      <div class="cb-step-num">Step 1 of 5</div>
+      <div class="cb-step-label">Your global issue — make it specific</div>
+      <input class="cb-input" id="cb-issue" type="text" value="The objectification and commodification of women in patriarchal societies" oninput="updateContention()">
+      <div class="cb-hint">Can you make it more specific? e.g. "How patriarchal societies use language and visual display to commodify the female body — and how this can be resisted"</div>
+    </div>
+    <div class="cb-step">
+      <div class="cb-step-num">Step 2 of 5</div>
+      <div class="cb-step-label">Author 1 + work (literary)</div>
+      <input class="cb-input" id="cb-a1" type="text" value="Angela Carter in 'The Tiger's Bride'" oninput="updateContention()">
+    </div>
+    <div class="cb-step">
+      <div class="cb-step-num">Step 3 of 5</div>
+      <div class="cb-step-label">Author/creator 2 + work (non-literary)</div>
+      <input class="cb-input" id="cb-a2" type="text" value="the Dolce &amp; Gabbana advertising campaigns" oninput="updateContention()">
+    </div>
+    <div class="cb-step">
+      <div class="cb-step-num">Step 4 of 5</div>
+      <div class="cb-step-label">Key authorial approach connecting both texts</div>
+      <input class="cb-input" id="cb-tech" type="text" value="transactional language and the visual/linguistic logic of display" oninput="updateContention()">
+    </div>
+    <div class="cb-step">
+      <div class="cb-step-num">Step 5 of 5</div>
+      <div class="cb-step-label">Your specific argument — what do they collectively reveal?</div>
+      <input class="cb-input" id="cb-arg" type="text" value="commodification is structural and linguistic, but where Carter stages its subversion through carnivalesque resistance, D&amp;G perpetuates it as spectacle" oninput="updateContention()">
+    </div>
+    <div class="contention-output" id="contention-output"></div>
+    <div style="margin-top:1rem;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="copyContention()">Copy contention</button>
+      <button class="btn btn-secondary" onclick="clearBuilder()">Clear &amp; start fresh</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ QUIZ ══════ -->
+<div id="quiz" class="section">
+  <div class="section-header">
+    <h2>Practice Quiz</h2>
+    <p>18 questions specific to your texts, global issue, and IO criteria. Aim for 80%+ to be exam-ready.</p>
+  </div>
+  <div class="quiz-container">
+    <div id="quiz-start">
+      <div class="card" style="text-align:center;padding:2.5rem">
+        <div style="font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--gold);margin-bottom:.5rem">18</div>
+        <div style="font-size:15px;color:var(--ink3);margin-bottom:1.5rem">questions on Carter, D&amp;G, and your IO skills</div>
+        <div class="grid-3" style="margin-bottom:2rem;text-align:left">
+          <div class="card card-sm" style="border-top:3px solid var(--gold)">
+            <div class="card-title" style="font-size:13px">Text knowledge</div>
+            <div class="card-body" style="font-size:12px">Techniques, quotes, effects in both texts</div>
+          </div>
+          <div class="card card-sm" style="border-top:3px solid var(--emerald2)">
+            <div class="card-title" style="font-size:13px">Written analysis</div>
+            <div class="card-body" style="font-size:12px">Practise TEEL responses — get model answers</div>
+          </div>
+          <div class="card card-sm" style="border-top:3px solid var(--cobalt)">
+            <div class="card-title" style="font-size:13px">Discussion prep</div>
+            <div class="card-body" style="font-size:12px">Handle challenging teacher questions</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="font-size:15px;padding:12px 32px" onclick="startQuiz()">Start Quiz</button>
+      </div>
+    </div>
+    <div id="quiz-play" style="display:none">
+      <div class="quiz-progress" id="quiz-pips"></div>
+      <div class="quiz-card" id="quiz-card"></div>
+    </div>
+    <div class="score-screen" id="quiz-result"></div>
+  </div>
+</div>
+
+<!-- ══════ SIMULATOR ══════ -->
+<div id="simulator" class="section">
+  <div class="section-header">
+    <h2>Score Simulator</h2>
+    <p>Self-assess after a practice IO. Get personalised advice for your Carter &amp; D&amp;G IO.</p>
+  </div>
+  <div class="sim-grid">
+    <div class="sim-crit">
+      <div class="sim-crit-header">
+        <span class="sim-crit-name"><span class="crit-letter" style="font-size:12px;width:22px;height:22px">A</span> Knowledge &amp; interpretation</span>
+        <span class="sim-crit-score" id="sim-val-a">7</span>
+      </div>
+      <input type="range" class="sim-slider" min="0" max="10" value="7" id="sim-a" oninput="updateSim()" style="--pct:70%">
+      <div class="sim-crit-bands"><span>0</span><span>3</span><span>5</span><span>7</span><span>10</span></div>
+    </div>
+    <div class="sim-crit">
+      <div class="sim-crit-header">
+        <span class="sim-crit-name"><span class="crit-letter" style="font-size:12px;width:22px;height:22px">B</span> Analysis &amp; evaluation</span>
+        <span class="sim-crit-score" id="sim-val-b">7</span>
+      </div>
+      <input type="range" class="sim-slider" min="0" max="10" value="7" id="sim-b" oninput="updateSim()" style="--pct:70%">
+      <div class="sim-crit-bands"><span>0</span><span>3</span><span>5</span><span>7</span><span>10</span></div>
+    </div>
+    <div class="sim-crit">
+      <div class="sim-crit-header">
+        <span class="sim-crit-name"><span class="crit-letter" style="font-size:12px;width:22px;height:22px">C</span> Focus &amp; organisation</span>
+        <span class="sim-crit-score" id="sim-val-c">7</span>
+      </div>
+      <input type="range" class="sim-slider" min="0" max="10" value="7" id="sim-c" oninput="updateSim()" style="--pct:70%">
+      <div class="sim-crit-bands"><span>0</span><span>3</span><span>5</span><span>7</span><span>10</span></div>
+    </div>
+    <div class="sim-crit">
+      <div class="sim-crit-header">
+        <span class="sim-crit-name"><span class="crit-letter" style="font-size:12px;width:22px;height:22px">D</span> Language</span>
+        <span class="sim-crit-score" id="sim-val-d">7</span>
+      </div>
+      <input type="range" class="sim-slider" min="0" max="10" value="7" id="sim-d" oninput="updateSim()" style="--pct:70%">
+      <div class="sim-crit-bands"><span>0</span><span>3</span><span>5</span><span>7</span><span>10</span></div>
+    </div>
+  </div>
+  <div class="sim-total-card">
+    <div style="font-size:12px;font-family:var(--mono);color:rgba(247,243,238,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Total score</div>
+    <div class="sim-total-num" id="sim-total">28</div>
+    <div style="font-size:1.1rem;color:rgba(247,243,238,.7);margin-top:.5rem">/ 40 — Projected <strong id="sim-grade-word">Grade 6</strong></div>
+    <div style="font-size:14px;color:rgba(247,243,238,.55);margin-top:1rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.65" id="sim-advice">Adjust sliders to match your self-assessment.</div>
+  </div>
+  <div id="sim-weak-card" style="margin-top:1.25rem;display:none" class="card card-gold">
+    <div class="card-title">Your focus area for Carter &amp; D&amp;G</div>
+    <div class="card-body" id="sim-weak-text" style="font-size:14px;line-height:1.75"></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleAcc(btn){
+  const body=btn.nextElementSibling;
+  const ico=btn.querySelector('.acc-ico');
+  body.classList.toggle('open');
+  ico.classList.toggle('open');
+}
+
+// Contention builder
+function updateContention(){
+  const issue=document.getElementById('cb-issue').value.trim();
+  const a1=document.getElementById('cb-a1').value.trim();
+  const a2=document.getElementById('cb-a2').value.trim();
+  const tech=document.getElementById('cb-tech').value.trim();
+  const arg=document.getElementById('cb-arg').value.trim();
+  const el=document.getElementById('contention-output');
+  if(!issue&&!a1&&!a2&&!tech&&!arg){el.innerHTML='<span class="placeholder">Fill in the steps above…</span>';return;}
+  const fmt=v=>v?`<span class="contention-highlight">${v}</span>`:'<span class="placeholder">[…]</span>';
+  el.innerHTML=`Both ${fmt(a1)} and ${fmt(a2)} use ${fmt(tech)} to reveal that ${fmt(issue)} — specifically, that ${fmt(arg)}.`;
+}
+function copyContention(){
+  navigator.clipboard.writeText(document.getElementById('contention-output').innerText).then(()=>{
+    const btn=event.target;btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy contention',1800);
+  });
+}
+function clearBuilder(){
+  ['cb-issue','cb-a1','cb-a2','cb-tech','cb-arg'].forEach(id=>document.getElementById(id).value='');
+  updateContention();
+}
+updateContention();
+
+// Simulator
+const simAdvice=[
+  'Deepen your knowledge of Carter\'s feminist context (second-wave feminism, 1979, the fairy tale as subversive form) and Mulvey\'s male gaze theory. Show the examiner you understand WHY these authors made their choices.',
+  'Apply the TEEL cycle to every point. For Carter: name techniques precisely ("syndetic accumulation," "carnivalesque register violation"). For D&G: analyse visual composition as authorial choice. Evaluate which text is more effective at revealing the global issue — and why.',
+  'State your contention in the first 30 seconds. Your bridge between texts should analytically link them: "This resistance is notably absent in D&G…" Your conclusion must go beyond summary — what new insight emerges from reading Carter alongside advertising?',
+  'Replace "shows" with "enacts/stages/foregrounds." Use: "commodification," "male gaze" (Mulvey), "carnivalesque" (Bakhtin), "patriarchal logic," "possessive discourse." Practise speaking these terms naturally — record yourself and listen back.'
+];
+const simCritNames=['Knowledge & interpretation (A)','Analysis & evaluation (B)','Focus & organisation (C)','Language (D)'];
+function updateSim(){
+  const ids=['sim-a','sim-b','sim-c','sim-d'];
+  const valIds=['sim-val-a','sim-val-b','sim-val-c','sim-val-d'];
+  const vals=ids.map(id=>parseInt(document.getElementById(id).value));
+  vals.forEach((v,i)=>{
+    document.getElementById(valIds[i]).textContent=v;
+    document.getElementById(ids[i]).style.setProperty('--pct',(v*10)+'%');
+  });
+  const total=vals.reduce((a,b)=>a+b,0);
+  document.getElementById('sim-total').textContent=total;
+  let grade,advice;
+  if(total>=36){grade='Grade 7';advice='Outstanding — ensure your synthesis conclusion generates a genuinely new insight from the Carter/D&G dialogue.';}
+  else if(total>=30){grade='Grade 6';advice='Strong — push deeper into the comparison: how do Carter and D&G expose the same patriarchal logic through different means?';}
+  else if(total>=24){grade='Grade 5';advice='Solid — work on your contention clarity and ensure every point connects technique to effect to global issue.';}
+  else if(total>=18){grade='Grade 4';advice='Developing — go back to the Model Analysis tab and practise TEEL structures for both texts.';}
+  else{grade='Grade 3 or below';advice='Return to the Extracts and Model Analysis tabs. Focus on naming techniques precisely and using the TEEL cycle.';}
+  document.getElementById('sim-grade-word').textContent=grade;
+  document.getElementById('sim-advice').textContent=advice;
+  const minI=vals.indexOf(Math.min(...vals));
+  document.getElementById('sim-weak-text').innerHTML=`<strong>${simCritNames[minI]}:</strong> ${simAdvice[minI]}`;
+  document.getElementById('sim-weak-card').style.display='block';
+}
+updateSim();
+document.querySelectorAll('.sim-slider').forEach(s=>s.addEventListener('input',function(){this.style.setProperty('--pct',(parseInt(this.value)*10)+'%');}));
+
+// Quiz
+const questions=[
+  {type:'mc',crit:'B',q:'What literary technique does Carter use in "returned to her father undamaged with bankers\' orders… furs, jewels and horses"?',options:['Metaphor and personification','Syndetic accumulation within mercantile/transactional language','Anaphora and parallelism','Free indirect discourse'],answer:1,explain:'"Syndetic accumulation" (list joined by "and") places the narrator syntactically alongside luxury goods — performing her commodification through grammar itself. The mercantile register ("bankers\' orders," "undamaged") frames her as financial property.'},
+  {type:'mc',crit:'B',q:'What is the significance of the present tense shift "But I did. And do." (lines 13–14)?',options:['It is a grammatical error in Carter\'s text','It signals the narrator\'s unreliability','It ruptures the past-tense narrative to assert the narrator\'s ongoing, present-tense identity and selfhood','It indicates the story is set in the present day'],answer:2,explain:'The present-tense intrusion is formally disruptive — it asserts that the narrator\'s laugh (her resistance to patriarchal objectification) is not merely a past act but a defining, continuing identity. Selfhood persists against the system that would reduce her to a commodity.'},
+  {type:'mc',crit:'A',q:'Carter wrote "The Tiger\'s Bride" in 1979. Why is this context significant for your global issue?',options:['1979 is not relevant to the text','It coincides with second-wave feminism — Carter wrote in direct dialogue with feminist critiques of patriarchal structures, the objectification of women, and the fairy tale as ideological form','It means the language is outdated and less relevant','It was before advertising became influential'],answer:1,explain:'Carter\'s 1979 context is crucial for Criterion A — she was writing in dialogue with second-wave feminism, which challenged the systemic objectification of women in culture, law, and language. Showing this context demonstrates top-band knowledge.'},
+  {type:'mc',crit:'B',q:'The word "Desnuda" appears alone, isolated, severed by an em-dash. What does this formal choice suggest?',options:['Carter forgot to finish the sentence','The valet speaks multiple languages','Carter reduces the female body to a single word — a command — enacting linguistically the objectification she critiques; the em-dash performs the violence of the interruption','It is a translation error in the published text'],answer:2,explain:'"Desnuda" stripped bare and isolated enacts what it names: the reduction of a woman to her exposed body. The em-dash is not just punctuation — it is a formal performance of violence, cutting the sentence as the gaze would cut the person from her personhood.'},
+  {type:'mc',crit:'A',q:'Whose theory of the "male gaze" is most relevant for analysing the D&G campaigns?',options:['Simone de Beauvoir','Laura Mulvey','Judith Butler','Roland Barthes'],answer:1,explain:'Laura Mulvey\'s 1975 essay "Visual Pleasure and Narrative Cinema" theorised the male gaze — the camera\'s (and viewer\'s) positioning as implicitly male, with women as passive objects of visual pleasure. Citing Mulvey by name in your IO demonstrates top-band Criterion A and D knowledge.'},
+  {type:'mc',crit:'B',q:'What does "carnivalesque" (Bakhtin) mean in the context of the narrator\'s laughter?',options:['The scene takes place at a carnival','The laughter is comedic and lighthearted','A subversive mode in which transgressive behaviour (like the raucous laugh) inverts social hierarchies and challenges established norms','The narrative has a circus-like atmosphere'],answer:2,explain:'Bakhtin\'s "carnivalesque" describes the subversive power of laughter and bodily excess to disrupt social order. The narrator\'s "raucous guffaw" violates the femininity codes that patriarchal society enforces — it is carnivalesque in that it inverts the power dynamic of the transactional scene.'},
+  {type:'mc',crit:'C',q:'Which of these is the strongest contention for this IO?',options:['Carter and D&G both deal with the theme of women and power.','Angela Carter\'s story is more feminist than D&G\'s ads.','Both Carter and D&G use transactional language and visual display to reveal that patriarchal commodification of women is structural — however, where Carter stages its subversion through carnivalesque resistance, D&G reproduces it as commercially lucrative spectacle.','My two texts are about objectification and I will analyse them.'],answer:2,explain:'The third option names both texts, identifies a shared technique, states a specific comparative argument, and uses evaluative language — exactly what top-band Criterion C requires from the first 30 seconds.'},
+  {type:'mc',crit:'B',q:'The D&G ads often fragment the female body through close-ups of lips, legs, or hands. What technique and effect does this represent?',options:['Stylistic minimalism intended to highlight natural beauty','Visual synecdoche — the part substitutes for the whole, denying the model full human presence and reducing her to a consumable surface','Portrait photography to showcase the model\'s individual personality','A technical limitation of advertising photography'],answer:1,explain:'Visual fragmentation (synecdoche in visual form) removes the model\'s personhood — she is not a person but a collection of desirable surfaces. This mirrors the linguistic fragmentation in Carter ("unclothed," "Desnuda") — both texts atomise the female body as part of the global issue\'s logic.'},
+  {type:'write',crit:'B',q:'Write a full TEEL analytical point about the phrase "Agitato, molto agitato" (line 9):',ctx:'"Agitato, molto agitato, the valet wrung his white-gloved hands"',placeholder:'Name the technique, quote it, explain the effect, link to the global issue…',model:'Carter\'s deployment of Italian musical notation — "Agitato, molto agitato" — performs a dramatic register clash: the language of high art and formal composition is imported into a scene of commercial transaction. The technique is doubly ironic: "agitato" (agitated) captures the valet\'s discomfort at his own request, while the operatic register aestheticises and thus reveals the absurdity of patriarchal exchange. Carter uses the language of beauty to make the ugliness of commodification visible — the valet\'s art-world vocabulary cannot dignify what he is asking.',tip:'Did you: name the technique precisely (register clash / musical diction)? Explain the irony? Link to the global issue of objectification? Use evaluative language?'},
+  {type:'write',crit:'B',q:'Write a comparative analytical sentence linking Carter\'s "returned to her father undamaged" to a visual technique in D&G advertising:',ctx:'Carter: "returned to her father undamaged with bankers\' orders"\nD&G: women positioned as passive, reclining, available for the viewer\'s gaze',placeholder:'Compare how both texts construct the female body as property/commodity through different means…',model:'Where Carter\'s transactional syntax — "returned … undamaged" — encodes the female body as male property through the grammar of contract and commerce, D&G\'s visual composition achieves the same ideological effect through spatial hierarchy: the reclining female body, positioned below and available to the camera\'s elevated, male-coded eye, literalises the logic of possession that Carter\'s language only implies. Both texts enact Mulvey\'s observation that the female body is constructed as "spectacle" for a male gaze — but where Carter\'s narrator will subvert this through laughter, the D&G model is denied any such agency.',tip:'Look for: both texts addressed? Techniques named for each? Comparison explicitly drawn? Link to global issue and to a theorist (Mulvey)?'},
+  {type:'write',crit:'C',q:'Write your IO opening (approximately 45–60 seconds of speech). Include: global issue, contention, both texts named, structure signposted:',ctx:'Carter: "The Tiger\'s Bride" | D&G: advertising campaigns | Global issue: objectification and commodification of women in patriarchal societies',placeholder:'Draft your opening statement — this is the first thing the examiner hears…',model:'In this Individual Oral I will explore the global issue of the objectification and commodification of women within patriarchal societies, examining how this system operates through both literary fiction and commercial advertising. My two texts are Angela Carter\'s 1979 short story "The Tiger\'s Bride" from The Bloody Chamber, and a selection of Dolce & Gabbana advertising campaigns. My contention is that both texts deploy transactional language and visual display to reveal that the commodification of the female body is structural rather than incidental — however, where Carter stages this system\'s subversion through carnivalesque resistance and linguistic irony, D&G reproduces its logic as commercially profitable spectacle. I will begin with Carter, analysing how mercantile language and register violation perform the global issue, before turning to D&G to examine how the male gaze and possessive brand discourse perpetuate it.',tip:'Did you: name both texts and authors? State the global issue precisely? Give a specific comparative argument (not just a topic)? Signpost your structure? Stay under 60 seconds?'},
+  {type:'mc',crit:'A',q:'Carter\'s text is part of The Bloody Chamber collection, which rewrites fairy tales. Why is this context relevant to your IO?',options:['It means the text is aimed at children','The fairy tale genre traditionally encodes patriarchal values — Carter consciously subverts the form to critique objectification, so the genre is itself part of the global issue argument','It means the story is not realistic and so less serious','It has no relevance to the global issue'],answer:1,explain:'Carter\'s fairy tale subversion is central to Criterion A at the top band — the genre itself is implicated in the global issue. Traditional fairy tales encode patriarchal ideals about female passivity, beauty as value, and male ownership. Carter rewrites these to expose and critique their ideological content.'},
+  {type:'mc',crit:'B',q:'The narrator says she replied in "as exquisite a Tuscan as I could master" (line 17). What does this suggest?',options:['She is showing off her language skills irrelevantly','She co-opts the language of cultural refinement to assert her own sophistication — reclaiming the register patriarchal society deployed against her, and asserting herself as a subject of language rather than its object','She is trying to apologise politely','It shows she is afraid of the Beast'],answer:1,explain:'"Exquisite Tuscan" is the narrator\'s counter-performance: she turns the language of culture and aesthetic refinement — which the Beast\'s world uses to aestheticise her commodification — into an instrument of her own authority. Language, Carter suggests, can be both the site of objectification and the tool of resistance.'},
+  {type:'mc',crit:'D',q:'Which sentence would score highest for Criterion D (language)?',options:['The D&G advert shows women in a sexual way which links to Carter\'s text.','The D&G campaign deploys the male gaze (Mulvey) through visual fragmentation of the female body, constructing her as consumable surface rather than human subject — a logic that mirrors Carter\'s "bankers\' orders" by enacting commodification through form rather than naming it.','Both texts are about how women are treated badly by men in society.','Angela Carter and D&G both use techniques to show their ideas about women.'],answer:1,explain:'The second option deploys three technical terms correctly (male gaze, Mulvey, visual fragmentation), makes an evaluative comparison to Carter, and uses precise literary verbs (deploys, constructing, enacting). This is precisely the register that earns top-band Criterion D marks.'},
+  {type:'write',crit:'A',q:'A teacher asks: "Couldn\'t D&G argue their campaigns simply celebrate female beauty rather than objectify it?" Write a 3–4 sentence response:',ctx:'Your global issue: objectification and commodification of women in patriarchal societies',placeholder:'Acknowledge the challenge, then defend your reading with evidence and theory…',model:'That\'s a reading D&G themselves have offered in defence of their campaigns. However, "celebrating beauty" and "objectifying" are not mutually exclusive — and Mulvey\'s framework helps us see why. The male gaze does not require malicious intent; it is a structural feature of visual conventions in which the camera is positioned as implicitly male and the female subject is constructed as visual pleasure for that gaze. The fragmentation of the female body in these ads — close-ups of lips, legs, décolletage — is not incidental to "celebrating beauty" but intrinsic to it: beauty is defined as a set of surfaces available for consumption, which is precisely the logic Carter\'s narrator refuses when she laughs rather than disrobes.',tip:'Did you: acknowledge the alternative reading? Use a theorist (Mulvey)? Return to your global issue with specific evidence? Avoid being merely dismissive?'},
+  {type:'write',crit:'B',q:'Write a synthesis conclusion bringing Carter and D&G together (4–5 sentences):',ctx:'Both texts address: objectification and commodification of women in patriarchal societies',placeholder:'What new insight emerges from reading Carter alongside D&G — that neither text reveals alone?',model:'Together, Carter and the D&G campaigns reveal that the objectification and commodification of women in patriarchal societies is not a historical or exceptional phenomenon but a structural logic reproduced across radically different cultural forms — from the Gothic fairy tale to the luxury fashion advertisement. Carter\'s text is remarkable precisely in staging both the mechanism and its disruption: the narrator\'s raucous laughter, her "exquisite Tuscan," her refusal of the passive position the transaction requires, constitute a formal counter-argument to every silent, fragmented female figure in the D&G frame. That the D&G campaigns are separated from Carter\'s story by decades, and operate in an entirely different register, underscores rather than undermines the global issue: patriarchal commodification does not require a Beast\'s castle — it is equally at home in a Milan fashion studio. Read against each other, these two texts propose that objectification persists not despite cultural sophistication but through it.',tip:'Did you: bring both texts together (not just summarise each)? Generate a new insight from the comparison? Use evaluative language? Avoid simply repeating your contention?'},
+  {type:'mc',crit:'C',q:'Which bridge sentence most effectively connects your analysis of Carter to D&G?',options:['Now I will move on to my second text, the D&G adverts.','Having explored Carter\'s text, I will now look at D&G.','This narrative resistance — the narrator\'s insistence on selfhood against the transactional logic — is precisely what is denied to the female figures in the D&G campaigns I will now analyse.','My second text is also about objectification.'],answer:2,explain:'The third option performs the analytical connection — it carries the argument forward by noting what the second text lacks in contrast to the first. This is top-band Criterion C structure: the bridge is analytical, not merely transitional.'},
+  {type:'mc',crit:'B',q:'In the D&G campaigns, the brand name itself appears as a possessive compound of two male surnames over images of women. What does this suggest?',options:['It is simply brand identity with no ideological significance','The brand\'s name grammatically "owns" everything beneath it — including the female bodies that promote it — enacting the possessive logic of patriarchal commodification at the level of typography','The male designers are simply crediting their work','It is a coincidence of naming conventions'],answer:1,explain:'This is a strong top-band observation: the typography performs what the imagery implies. The brand name as patriarchal possession is a formal, authorial choice that enacts the global issue. Connecting form (typography) to ideology (patriarchal ownership) is exactly the kind of analysis that scores 9–10 for Criterion B.'}
+];
+
+let currentQ=0,score=0,correctCount=0,criteriaScores={A:0,B:0,C:0,D:0};
+
+function startQuiz(){
+  currentQ=0;score=0;correctCount=0;criteriaScores={A:0,B:0,C:0,D:0};
+  document.getElementById('quiz-start').style.display='none';
+  document.getElementById('quiz-play').style.display='block';
+  document.getElementById('quiz-result').classList.remove('show');
+  renderPips();renderQuestion();
+}
+function renderPips(){
+  document.getElementById('quiz-pips').innerHTML=questions.map((q,i)=>
+    `<div class="q-pip ${i<currentQ?'done':i===currentQ?'active':''}"></div>`).join('');
+}
+function renderQuestion(){
+  const q=questions[currentQ];
+  const card=document.getElementById('quiz-card');
+  const critColors={A:'#c49a2a',B:'#1a6b4a',C:'#1a3a6b',D:'#8b1a1a'};
+  let html=`<div class="quiz-type" style="color:${critColors[q.crit]}">Criterion ${q.crit} — Question ${currentQ+1} of ${questions.length}</div>
+    <div class="quiz-q">${q.q}</div>`;
+  if(q.ctx) html+=`<div class="quiz-context">${q.ctx}</div>`;
+  if(q.type==='mc'){
+    html+=`<div class="quiz-options">${q.options.map((o,i)=>`<button class="quiz-option" onclick="answerMC(${i})">${o}</button>`).join('')}</div>`;
+    html+=`<div class="quiz-feedback" id="qf"></div>`;
+    html+=`<div class="quiz-actions"><button class="btn btn-primary" id="q-next-btn" style="display:none" onclick="nextQ()">Next →</button></div>`;
+  } else {
+    html+=`<textarea class="quiz-textarea" id="q-text" placeholder="${q.placeholder}"></textarea>`;
+    html+=`<div class="quiz-feedback" id="qf"></div>`;
+    html+=`<div class="quiz-actions"><button class="btn btn-primary" onclick="submitWritten()">Submit &amp; see model</button><button class="btn btn-secondary" id="q-next-btn" style="display:none" onclick="nextQ()">Next →</button></div>`;
+  }
+  card.innerHTML=html;
+}
+function answerMC(i){
+  const q=questions[currentQ];
+  const opts=document.querySelectorAll('.quiz-option');
+  opts.forEach(o=>o.disabled=true);
+  const correct=i===q.answer;
+  opts[i].classList.add(correct?'correct':'wrong');
+  if(!correct) opts[q.answer].classList.add('correct');
+  const fb=document.getElementById('qf');
+  fb.className='quiz-feedback show '+(correct?'feedback-good':'feedback-bad');
+  fb.innerHTML=(correct?'✓ Correct. ':'✗ Not quite. ')+q.explain;
+  if(correct){correctCount++;criteriaScores[q.crit]=(criteriaScores[q.crit]||0)+1;}
+  document.getElementById('q-next-btn').style.display='inline-block';
+}
+function submitWritten(){
+  const q=questions[currentQ];
+  const text=document.getElementById('q-text').value.trim();
+  const fb=document.getElementById('qf');
+  if(!text){fb.className='quiz-feedback show feedback-bad';fb.textContent='Please write something before submitting.';return;}
+  fb.className='quiz-feedback show feedback-info';
+  fb.innerHTML=`<strong>Model answer:</strong><br><em style="font-family:var(--serif)">${q.model}</em><br><br><strong>Self-check:</strong> ${q.tip}`;
+  document.getElementById('q-next-btn').style.display='inline-block';
+  correctCount+=0.5;criteriaScores[q.crit]=(criteriaScores[q.crit]||0)+0.5;
+  document.querySelector('.quiz-actions button:first-child').disabled=true;
+}
+function nextQ(){
+  currentQ++;
+  if(currentQ>=questions.length){showResult();return;}
+  renderPips();renderQuestion();
+}
+function showResult(){
+  document.getElementById('quiz-play').style.display='none';
+  const result=document.getElementById('quiz-result');
+  result.classList.add('show');
+  const pct=Math.round((correctCount/questions.length)*100);
+  const grade=pct>=89?7:pct>=75?6:pct>=60?5:pct>=45?4:3;
+  const gradeColor=grade>=7?'#1a6b4a':grade>=6?'#1a3a6b':grade>=5?'#c49a2a':'#8b1a1a';
+  const radius=60,circ=2*Math.PI*radius,fill=circ-(pct/100)*circ;
+  result.innerHTML=`
+    <h2 style="font-family:var(--serif);font-size:1.75rem;font-weight:700;margin-bottom:1rem">Quiz complete!</h2>
+    <div class="score-ring">
+      <svg width="160" height="160" viewBox="0 0 160 160">
+        <circle class="ring-bg" cx="80" cy="80" r="${radius}"/>
+        <circle class="ring-fill" cx="80" cy="80" r="${radius}" stroke="${gradeColor}" stroke-dasharray="${circ-fill} ${fill}"/>
+      </svg>
+      <div class="score-num"><div class="score-big">${pct}%</div><div class="score-sub">correct</div></div>
+    </div>
+    <div style="display:inline-block;font-family:var(--serif);font-size:1.75rem;font-weight:700;background:${gradeColor};color:#fff;padding:.5rem 1.75rem;border-radius:var(--r);margin:1rem 0">${grade===7?'🏆 ':''}Projected Grade ${grade}</div>
+    <p style="color:var(--ink3);font-size:14px;margin:.75rem 0 1.25rem">${pct>=89?'Excellent — you know your texts and your IO skills are sharp!':pct>=75?'Strong — review the model analysis for your weaker criteria.':pct>=60?'Solid — focus on TEEL structure and deploying Mulvey/Bakhtin confidently.':'Keep practising — revisit the Extracts and Model Analysis tabs.'}</p>
+    <div class="score-breakdown">
+      ${['A','B','C','D'].map(c=>{const qs=questions.filter(q=>q.crit===c);return`<div class="breakdown-item"><div class="breakdown-label">Criterion ${c}</div><div class="breakdown-val">${qs.length?Math.round(((criteriaScores[c]||0)/qs.length)*100)+'%':'—'}</div></div>`;}).join('')}
+    </div>
+    <div class="quiz-actions" style="justify-content:center">
+      <button class="btn btn-primary" onclick="startQuiz()">Retry quiz</button>
+      <button class="btn btn-secondary" onclick="showSection('analysis');document.querySelectorAll('.nav-btn')[1].classList.add('active');document.querySelectorAll('.nav-btn')[5].classList.remove('active')">Review model analysis</button>
+    </div>`;
+}
+</script>
+</body>
+</html>
